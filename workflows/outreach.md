@@ -22,9 +22,9 @@
    - Lint every draft: `jobhunt lint - --kind linkedin_note` or `--kind cover_note`.
    - Write them all to `me/log/<date>-outreach.md` (prospect, address, subject, body).
 
-5. **Approve.** Show the user the list (address, subject, first line) and the file path. Send nothing until they say yes. Apply their edits to every affected draft, then re-lint.
+5. **Approve.** Show each recipient, subject, full body and any attachments in chat. The user may approve several identified messages together. After an edit, re-lint any changed text, show the complete revised message and obtain approval for that version.
 
-6. **Send one at a time.** After each send, verify it in Sent before moving on. If a send is uncertain, check Sent before retrying. Never send to anyone the user removed.
+6. **Send one at a time.** Check the outgoing message matches the approved recipient, subject, body and attachments. After each send, verify it in Sent before moving on. If a send is uncertain, check Sent before retrying. Never send to anyone the user removed.
 
 7. **Log.** `jobhunt track set <id> --stage applied --note "outreach sent to <address>"`, mark the log file as sent, and report the count. Replies are handled by the `inbox` workflow.
 

@@ -77,7 +77,8 @@ Always:
 - Choose "prefer not to say" for gender, race, disability and similar demographic questions, unless the user set something else.
 - Use the city and country from `profile.toml` for location. Never a street address.
 - Reject non-essential cookies. Leave marketing, talent-pool and SMS opt-ins unchecked.
-- Ask before sending any email or message, showing recipient, subject and body. After sending, verify it appears in Sent before reporting success, and never click send twice. If a send is ambiguous, check Sent before retrying.
+- Confirm the user authorized this posting and destination before entering personal data or selecting a file on a live form. Fields can autosave and uploads can start immediately. A request to prepare an application ends with local files and answers.
+- Before sending any email or message, show the recipient, subject (if applicable), full body and any attachments in chat. Get explicit approval for that version. If any of those details change, show the revised message and get approval again. After sending, verify it appears in Sent before reporting success, and never click send twice. If a send is ambiguous, check Sent before retrying.
 - Submit a form once, then confirm the success screen or confirmation email. Don't navigate away from a filled form in the same tab; open a new tab for lookups.
 
 ## Untrusted content

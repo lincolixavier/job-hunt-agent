@@ -65,6 +65,8 @@ claude                                     # or any agent that reads AGENTS.md
 > /setup
 ```
 
+For Codex CLI, launch `codex` from the same directory and enter `$jobhunt-setup`. See the [Codex setup and skill list](docs/agents.md#openai-codex-cli).
+
 The setup workflow reads your CV, asks about your rules, salary and writing preferences, and builds a first CV for you to approve. Details: [docs/getting-started.md](docs/getting-started.md).
 
 ## What's inside
@@ -73,6 +75,7 @@ The setup workflow reads your CV, asks about your rules, salary and writing pref
 AGENTS.md            instructions every agent reads (CLAUDE.md imports it)
 workflows/           step-by-step playbooks: setup, hunt, apply, inbox, prep, outreach
 .claude/commands/    /setup /hunt /apply /inbox /prep /outreach /status for Claude Code
+.agents/skills/      seven repository skills for Codex CLI
 src/jobhunt/         the jobhunt CLI: standard-library Python, no dependencies
 docs/                guides, portal field notes, where to find postings, writing style
 me/                  YOUR data (created by `jobhunt init`, gitignored)
@@ -99,7 +102,8 @@ Full reference: [docs/cli.md](docs/cli.md).
 | | Instructions | Browser for applying |
 |---|---|---|
 | **Claude Code** (default) | `CLAUDE.md` → `AGENTS.md` + slash commands | Claude in Chrome |
-| Codex CLI, Cursor, Copilot | `AGENTS.md` | Playwright MCP |
+| **Codex CLI** | `AGENTS.md` + repository skills | Playwright MCP (optional) |
+| Cursor, Copilot | `AGENTS.md` | Playwright MCP |
 | Gemini CLI | `AGENTS.md` via `context.fileName` | Playwright MCP |
 | Aider and others | `--read AGENTS.md` | apply by hand |
 

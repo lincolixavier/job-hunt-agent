@@ -12,7 +12,7 @@
 
    | Email says | Stage | Note to add |
    |---|---|---|
-   | Application received | unchanged | `ack` (only if useful) |
+   | Application received | `applied` for a pending submission attempt | Match the posting and record the receipt with `track confirm` below. Preserve later stages and unrelated pending tasks. |
    | Interview invite or booking link | `interviewing` | who, format, date and time with timezone, or "needs booking: <link>" |
    | Calendar confirmation | `interviewing` | date, time, attendees |
    | Take-home, test, video, questionnaire | `pending` | what, deadline, link |
@@ -20,7 +20,11 @@
    | Offer | `offer` | figures exactly as written |
    | Recruiter outreach for a new role | new `found` entry | source and contact |
 
-   Use `jobhunt track set <id> --stage <stage> --note "<note>" --date <email date>`.
+   For a receipt, match the role and posting URL or requisition ID as well as the company. Leave ambiguous matches for the user. For a matching attempt, run `jobhunt track confirm <id> --date <email date> --note "<confirmation>"`. This refreshes the dashboard and preserves later stages on repeated receipts. For older rows, use `--legacy-attempt` only when the notes establish a pending submission for this exact receipt. For a pending handoff the user completed themselves (login, video, test), use `--by-user`.
+
+   If a later event such as a take-home test confirms receipt while submission is still awaiting confirmation, confirm the attempt first. Then record the new action and deadline.
+
+   For other updates, use `jobhunt track set <id> --stage <stage> --note "<note>" --date <email date>`.
 
 3. **Unknown company?** If an email mentions a process not in the tracker (the user applied themselves), add it with `--note "applied by you"`.
 

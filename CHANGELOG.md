@@ -4,6 +4,18 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- Seven Codex CLI skills for the job-search workflows and tracker dashboard, with setup and browser integration instructions.
+
+### Fixed
+
+- Concurrent sessions reserve a single attempt per posting. Matching receipts update a pending submission and refresh the dashboard.
+- Tracker URL matching keys known portals (Greenhouse boards and embeds, Lever, Ashby) on the job id and keeps job-identifying query parameters elsewhere, so `?opening=100` and `?opening=101` are distinct postings while `?lang=en` still matches. CV preparation can resume a reviewed target only for the same posting URL, company and role.
+- Pending rows from trackers that predate attempt tracking, including ones already migrated with an empty `submission_started`, need reconciling before `track claim`. `track claim` also stops while another row tracks the same posting, and a possible submission recorded on any row of the posting blocks it whatever that row's stage. `track release` undoes a claim when nothing was sent, at any stage short of a recorded application, and `track confirm --by-user` records a handoff the user submitted. `track confirm` refuses a receipt for a `skipped` or `withdrawn` row instead of reporting success. `track set --if-stage` keeps a stale session from overwriting a newer stage. On Windows, the tracker lock waits up to two minutes for another session instead of failing after about ten seconds, and a timeout is reported as an error instead of a traceback.
+- Application workflows now update the shortlisted tracker row and check authorization before sending data to a portal.
+- Outreach approval covers the full message and its attachments, including revisions.
+
 ## [0.1.0] - 2026-11-19
 
 ### Added

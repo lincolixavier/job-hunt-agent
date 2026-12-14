@@ -45,7 +45,7 @@ Open your agent in the repo folder:
 claude              # or codex, gemini, cursor-agent, aider...
 ```
 
-Then run `/setup` (Claude Code) or say "follow workflows/setup.md". The agent reads your CV, asks about your hard rules, salary and writing preferences, fills `me/profile.toml` and `me/cv.toml`, and builds a first CV for you to review.
+Then run `/setup` (Claude Code), enter `$jobhunt-setup` (Codex CLI), or say "follow workflows/setup.md". The agent reads your CV, asks about your hard rules, salary and writing preferences, fills `me/profile.toml` and `me/cv.toml`, and builds a first CV for you to review.
 
 **Review that first PDF carefully.** Every tailored CV is built from the same facts, so fixing them once fixes them everywhere.
 
@@ -59,6 +59,8 @@ Then run `/setup` (Claude Code) or say "follow workflows/setup.md". The agent re
 | `/prep Acme` | Builds an interview brief from the posting, emails and your CV |
 | `/outreach` | Finds prospects for freelance work and drafts messages for approval |
 | `/status` | Regenerates `me/STATUS.md` |
+
+In Codex CLI, use the matching skill, for example `$jobhunt-hunt 15 frontend`. See the [full skill list and optional tools](agents.md#openai-codex-cli).
 
 Without slash commands, say the same thing in plain words; `AGENTS.md` tells the agent which workflow to follow.
 

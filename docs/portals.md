@@ -5,7 +5,7 @@ What agents have run into on each applicant tracking system (ATS). Portals chang
 ## General
 
 - **One tab per form.** Navigating away from a half-filled form usually loses it. Open lookups in a new tab.
-- **Read the success screen.** Some portals need a second click on submit or show validation errors far from the button. Don't assume; look for "application submitted" or the confirmation email.
+- **Read the success screen.** After one submit click, look for the success screen, confirmation email or a validation error. Hand an uncertain outcome to the user for verification.
 - **Location fields are often autocompletes.** Type the city, wait, pick the suggestion. Free text is often rejected silently.
 - **File inputs:** upload to the hidden `<input type=file>` directly; clicking the visible button opens a native dialog the agent can't see.
 - **Optional is optional.** Leave optional cover letters, videos, and "anything else?" fields blank unless there's something specific and true to say.
@@ -16,7 +16,7 @@ What agents have run into on each applicant tracking system (ATS). Portals chang
 
 | Portal | How you recognize it | Notes |
 |---|---|---|
-| **Ashby** | `jobs.ashbyhq.com/<org>/<id>` | Public API works for screening (`jobhunt fetch`). Form at `/<id>/application`. Location is often a country/city combobox: type, then click the option. Occasionally needs a second submit click; confirm the green success banner. Unlisted postings don't appear in the API, open them in the browser. |
+| **Ashby** | `jobs.ashbyhq.com/<org>/<id>` | Public API works for screening (`jobhunt fetch`). Form at `/<id>/application`. Location is often a country/city combobox: type, then click the option. Look for the success banner or confirmation email. Unlisted postings don't appear in the API, open them in the browser. |
 | **Lever** | `jobs.lever.co/<org>/<id>` | Public API works. Form at `/<id>/apply`. Location autocomplete wants a specific suggestion. Some boards add an hCaptcha: hand it to the user. |
 | **Greenhouse** | `job-boards.greenhouse.io/<org>/jobs/<id>`, or `?gh_jid=` on company sites | Public API works for boards on greenhouse.io. Company-hosted embeds need the browser. Custom questions are common, often with dropdowns for work authorization and sponsorship. |
 | **Workable** | `apply.workable.com/<org>/j/<code>` | No public API used here; use the browser. Rate-limits aggressively. Frequent "how did you hear about us" and salary fields. |

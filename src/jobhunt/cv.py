@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
 
 from jobhunt.pdf import html_to_pdf, page_count
+from jobhunt.tracker import company_key, url_key
 from jobhunt.workspace import ConfigError, Workspace
 
 OVERRIDABLE = ("headline", "summary", "skills", "experience")
@@ -154,10 +156,10 @@ def build(ws: Workspace, slugs: list[str] | None = None, pdf: bool = True) -> li
     return results
 
 
-TARGET_TEMPLATE = """base = "{base}"
-company = "{company}"
-role = "{role}"
-url = "{url}"
+TARGET_TEMPLATE = """base = {base}
+company = {company}
+role = {role}
+url = {url}
 
 # Optional overrides. Anything left out comes from the base in cv.toml.
 # headline = "Senior Full-Stack Engineer · TypeScript, React, Postgres"
@@ -167,15 +169,47 @@ url = "{url}"
 """
 
 
-def new_target(ws: Workspace, slug: str, base: str, company: str = "", role: str = "", url: str = "") -> Path:
+def new_target(
+    ws: Workspace,
+    slug: str,
+    base: str,
+    company: str = "",
+    role: str = "",
+    url: str = "",
+    *,
+    reuse: bool = False,
+) -> Path:
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
         raise ConfigError("Slug must be lowercase letters, digits and dashes, e.g. acme-senior-fullstack.")
     bases = ws.cv().get("bases", {})
     if base not in bases:
         raise ConfigError(f"Unknown base `{base}`. Available: {', '.join(bases)}.")
     path = ws.targets_dir / f"{slug}.toml"
-    if path.exists():
-        raise ConfigError(f"{path} already exists.")
     ws.targets_dir.mkdir(parents=True, exist_ok=True)
-    path.write_text(TARGET_TEMPLATE.format(base=base, company=company, role=role, url=url), encoding="utf-8")
+    try:
+        with path.open("x", encoding="utf-8") as target:
+            values = {"base": base, "company": company, "role": role, "url": url}
+            target.write(
+                TARGET_TEMPLATE.format(**{k: json.dumps(v, ensure_ascii=False) for k, v in values.items()})
+            )
+    except FileExistsError:
+        if not reuse:
+            raise ConfigError(f"{path} already exists.") from None
+        saved = ws.target(slug)
+        if not url or url_key(saved.get("url", ""), strict=True) != url_key(url, strict=True):
+            raise ConfigError(
+                f"{path} belongs to a different or unknown posting. Check the URL and slug."
+            ) from None
+        mismatched = [
+            f"{field} {saved.get(field, '')!r} (asked for {given!r})"
+            for field, given, same in (
+                ("company", company, lambda a, b: company_key(a) == company_key(b)),
+                ("role", role, lambda a, b: " ".join(a.lower().split()) == " ".join(b.lower().split())),
+            )
+            if given and saved.get(field) and not same(saved[field], given)
+        ]
+        if mismatched:
+            raise ConfigError(
+                f"{path} was written for {', '.join(mismatched)}. Use a distinct slug for another posting."
+            ) from None
     return path
