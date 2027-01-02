@@ -4,6 +4,10 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Fixed
+
+- Accept posted salary ranges with both thousands separators and cents, such as `4,500.50` and `4.500,50`.
+
 ## [0.1.0] - 2026-11-19
 
 ### Added
