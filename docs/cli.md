@@ -50,6 +50,8 @@ jobhunt ask --track frontend --period hour        # no posted range: your target
 jobhunt ask --currency EUR                        # uses [salary.other.EUR]
 ```
 
+Posted amounts can include cents with grouped thousands, e.g. `4,500.50` or `4.500,50`.
+
 Exit 3 when the ask is below your target. Periods convert with 160 hours or 20 days per month.
 
 ## Writing

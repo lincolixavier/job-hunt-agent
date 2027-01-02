@@ -45,8 +45,11 @@ def parse_amount(raw: str) -> float:
     s = re.sub(r"[^\d.,]", "", s)
     if not s:
         raise SalaryError(f"Not a number: {raw!r}")
-    thousands = re.fullmatch(r"\d{1,3}([.,]\d{3})+", s)
-    s = re.sub(r"[.,]", "", s) if thousands else s.replace(",", ".")
+    if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?", s):
+        s = s.replace(",", "")
+    elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?", s):
+        s = s.replace(".", "")
+    s = s.replace(",", ".")
     try:
         return float(s) * mult
     except ValueError:

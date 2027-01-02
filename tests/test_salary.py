@@ -33,6 +33,16 @@ def test_parse_range_variants():
     assert parse_range("5000") == (5000, 5000)
 
 
+@pytest.mark.parametrize("posted", ["$4,500.50-$5,500.50", "R$ 4.500,50 até R$ 5.500,50"])
+def test_posted_range_with_grouped_thousands_and_cents(posted):
+    assert compute_ask(SALARY, "frontend", posted).amount == 5000.50
+
+
+def test_bad_grouping_is_not_an_amount():
+    with pytest.raises(SalaryError):
+        parse_amount("1,23,456.78")
+
+
 def test_convert_periods():
     assert convert(120000, "year", "month") == pytest.approx(10000)
     assert convert(6000, "month", "hour") == pytest.approx(37.5)
